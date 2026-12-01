@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vaibhavi 🫠💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #ffe1ec, #f4d9ff, #fff0f5);
+  color: #6d3154;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+button {
+  border: none;
+  background: #e85d98;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 1rem;
+  margin-top: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #e85d9844;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.heart {
+  font-size: 4rem;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.15); }
+}
+
+#countdown {
+  font-size: 5rem;
+  font-weight: bold;
+  color: #e85d98;
+}
+
+.cake {
+  position: relative;
+  width: 230px;
+  height: 190px;
+  margin: 35px auto;
+}
+
+.cake-top {
+  position: absolute;
+  top: 65px;
+  left: 15px;
+  width: 200px;
+  height: 45px;
+  background: #ffb6d1;
+  border-radius: 50%;
+  border: 4px solid #fff0f5;
+  z-index: 2;
+}
+
+.cake-body {
+  position: absolute;
+  top: 85px;
+  left: 15px;
+  width: 200px;
+  height: 85px;
+  background: #f18ab5;
+  border-radius: 0 0 20px 20px;
+  border-bottom: 8px solid #d85c91;
+  transition: 0.7s;
+}
+
+.cake-body::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  width: 100%;
+  height: 15px;
+  background: #ffe5ef;
+}
+
+.candle {
+  position: absolute;
+  top: 25px;
+  width: 12px;
+  height: 45px;
+  background: repeating-linear-gradient(
+    45deg,
+    white,
+    white 5px,
+    #e85d98 5px,
+    #e85d98 10px
+  );
+  border-radius: 4px;
+  z-index: 3;
+}
+
+.candle:nth-child(1) { left: 65px; }
+.candle:nth-child(2) { left: 110px; }
+.candle:nth-child(3) { left: 155px; }
+
+.flame {
+  position: absolute;
+  top: -22px;
+  left: -3px;
+  width: 18px;
+  height: 23px;
+  background: #ffb52e;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  animation: flicker 0.4s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: rotate(-45deg) scale(1); }
+  to { transform: rotate(-40deg) scale(0.85); }
+}
+
+.cake.cut .cake-body {
+  transform: rotate(-8deg) translateX(-20px);
+}
+
+.message {
+  background: #ffffff99;
+  padding: 25px;
+  border-radius: 25px;
+  max-width: 400px;
+  margin-top: 20px;
+  box-shadow: 0 8px 25px #b45d8b22;
+}
+
+footer {
+  margin-top: 30px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Welcome -->
+<section class="container" id="welcome">
+  <div class="heart">💗</div>
+  <h1>Hey Vaibhavi!</h1>
+  <p>Someone has a little surprise for you...</p>
+  <button onclick="startSurprise()">Open Your Surprise 🎁</button>
+</section>
+
+<!-- Countdown -->
+<section class="container hidden" id="countdownScreen">
+  <h1>Get Ready! ✨</h1>
+  <div id="countdown">3</div>
+  <p>Something special is waiting...</p>
+</section>
+
+<!-- Birthday Cake -->
+<section class="container hidden" id="birthday">
+  <h1>Happy Birthday Vaibhavi! 🎂</h1>
+  <p>Make a wish and blow the candles!</p>
+
+  <div class="cake" id="cake">
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+
+    <div class="cake-top"></div>
+    <div class="cake-body"></div>
+  </div>
+
+  <button id="blowButton" onclick="blowCandles()">
+    Blow the Candles 🕯️
+  </button>
+
+  <button id="cutButton" class="hidden" onclick="cutCake()">
+    Cut the Cake 🍰
+  </button>
+
+  <div class="message hidden" id="specialMessage">
+    <h2>For You, Vaibhavi 💌</h2>
+    <p>
+      Some people make ordinary moments feel special.
+      You're one of them.
+    </p>
+    <p>
+      Keep smiling, keep shining and always be happy. 💖
+    </p>
+    <p>Happy Birthday once again! 🎉</p>
+  </div>
+
+  <footer>Made with 💗 just for Vaibhavi</footer>
+</section>
+
+<script>
+function startSurprise() {
+  document.getElementById("welcome").classList.add("hidden");
+
+  const screen = document.getElementById("countdownScreen");
+  screen.classList.remove("hidden");
+
+  let number = 3;
+  const display = document.getElementById("countdown");
+
+  display.textContent = number;
+
+  const timer = setInterval(() => {
+    number--;
+
+    if (number > 0) {
+      display.textContent = number;
+    } else {
+      clearInterval(timer);
+      display.textContent = "🎉";
+
+      setTimeout(() => {
+        screen.classList.add("hidden");
+        document.getElementById("birthday")
+          .classList.remove("hidden");
+      }, 800);
+    }
+  }, 1000);
+}
+
+function blowCandles() {
+  document.querySelectorAll(".flame").forEach(flame => {
+    flame.style.display = "none";
+  });
+
+  document.getElementById("blowButton")
+    .classList.add("hidden");
+
+  document.getElementById("cutButton")
+    .classList.remove("hidden");
+}
+
+function cutCake() {
+  document.getElementById("cake")
+    .classList.add("cut");
+
+  document.getElementById("cutButton")
+    .classList.add("hidden");
+
+  document.getElementById("specialMessage")
+    .classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
