@@ -4,423 +4,398 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Vaibhavi 🫠💗</title>
+<title>Happy Birthday Vaibhavi💗🥰</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(135deg,#16002e,#48005b,#a00070);
+ color:white;overflow:hidden;height:100vh;
 }
-
-body {
-  min-height: 100vh;
-  font-family: 'Georgia', serif;
-  background: linear-gradient(135deg, #ffe1ec, #f4d9ff, #fff0f5);
-  color: #6d3154;
-  text-align: center;
-  overflow-x: hidden;
+.screen{
+ display:none;position:absolute;inset:0;
+ min-height:100vh;width:100%;
+ padding:22px 16px;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ overflow:hidden;
 }
-
-.container {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
+.screen.active{display:flex}
+h1{font-size:clamp(30px,8vw,48px);margin:12px 0;color:#ffdbf2}
+h2{font-size:clamp(23px,6vw,32px);margin:12px 0}
+p{font-size:17px;line-height:1.6;margin:10px auto;max-width:500px}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ background:linear-gradient(90deg,#ff4e9b,#ff9cce);
+ color:#39002d;font-weight:bold;font-size:17px;
+ margin:10px;cursor:pointer;box-shadow:0 5px 20px #ff62b777;
 }
-
-h1 {
-  font-size: 2.5rem;
-  margin-bottom: 15px;
+input{
+ padding:14px;border-radius:25px;border:2px solid pink;
+ text-align:center;font-size:18px;margin:15px;
+ width:220px;outline:none;
 }
-
-p {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  margin: 12px 0;
+.emoji{font-size:65px;margin:12px}
+.glow{ text-shadow:0 0 15px #ff7ac2,0 0 30px #ff3caa}
+.small{font-size:14px;color:#ffd7ed}
+#photoBox{
+ display:none;position:fixed;inset:0;background:#000c;
+ align-items:center;justify-content:center;z-index:20;padding:20px;
 }
-
-button {
-  border: none;
-  background: #e85d98;
-  color: white;
-  padding: 14px 25px;
-  border-radius: 30px;
-  font-size: 1rem;
-  margin-top: 20px;
-  cursor: pointer;
-  box-shadow: 0 5px 15px #e85d9844;
+.popup-card{
+ background:#fff;color:#590044;border-radius:20px;
+ padding:15px;max-width:90%;max-height:85%; 
 }
-
-button:active {
-  transform: scale(0.96);
+.popup-card img{max-width:100%;max-height:60vh;border-radius:15px;object-fit:contain}
+.popup-card button{display:block;margin:10px auto}
+.balloon{
+ font-size:60px;background:none;border:0;
+ filter:drop-shadow(0 0 10px #ff8bc8);
+ animation:float 2s infinite alternate;
 }
-
-.hidden {
-  display: none !important;
+@keyframes float{to{transform:translateY(-15px) rotate(8deg)}}
+.star{
+ font-size:48px;background:none;border:0;
+ padding:10px;filter:drop-shadow(0 0 10px gold)
 }
-
-.heart {
-  font-size: 4rem;
-  animation: beat 1.2s infinite;
+#gameArea{
+ width:min(90vw,360px);height:280px;border:2px dashed #ffb6df;
+ border-radius:20px;position:relative;margin:15px;
 }
-
-@keyframes beat {
-  50% { transform: scale(1.15); }
+.heart{
+ position:absolute;font-size:38px;border:0;background:none;padding:0;
 }
-
-#countdown {
-  font-size: 5rem;
-  font-weight: bold;
-  color: #e85d98;
+.letter{
+ background:#fff0f7;color:#6b004d;padding:25px;
+ border-radius:20px;max-width:500px;line-height:1.8;
+ box-shadow:0 0 30px #ff85ce;
 }
-
-.cake {
-  position: relative;
-  width: 230px;
-  height: 190px;
-  margin: 35px auto;
-}
-
-.cake-top {
-  position: absolute;
-  top: 65px;
-  left: 15px;
-  width: 200px;
-  height: 45px;
-  background: #ffb6d1;
-  border-radius: 50%;
-  border: 4px solid #fff0f5;
-  z-index: 2;
-}
-
-.cake-body {
-  position: absolute;
-  top: 85px;
-  left: 15px;
-  width: 200px;
-  height: 85px;
-  background: #f18ab5;
-  border-radius: 0 0 20px 20px;
-  border-bottom: 8px solid #d85c91;
-  transition: 0.7s;
-}
-
-.cake-body::before {
-  content: "";
-  position: absolute;
-  top: 15px;
-  width: 100%;
-  height: 15px;
-  background: #ffe5ef;
-}
-
-.candle {
-  position: absolute;
-  top: 25px;
-  width: 12px;
-  height: 45px;
-  background: repeating-linear-gradient(
-    45deg,
-    white,
-    white 5px,
-    #e85d98 5px,
-    #e85d98 10px
-  );
-  border-radius: 4px;
-  z-index: 3;
-}
-
-.candle:nth-child(1) { left: 65px; }
-.candle:nth-child(2) { left: 110px; }
-.candle:nth-child(3) { left: 155px; }
-
-.flame {
-  position: absolute;
-  top: -22px;
-  left: -3px;
-  width: 18px;
-  height: 23px;
-  background: #ffb52e;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  animation: flicker 0.4s infinite alternate;
-}
-
-@keyframes flicker {
-  from { transform: rotate(-45deg) scale(1); }
-  to { transform: rotate(-40deg) scale(0.85); }
-}
-
-.cake.cut .cake-body {
-  transform: rotate(-8deg) translateX(-20px);
-
-}
-
-.message {
-  background: #ffffff99;
-  padding: 25px;
-  border-radius: 25px;
-  max-width: 400px;
-  margin-top: 20px;
-  box-shadow: 0 8px 25px #b45d8b22;
-}
-
-footer {
-  margin-top: 30px;
-  font-size: 0.85rem;
-  opacity: 0.7;
-}
-  
-.gallery {
-  width: 100%;
-  max-width: 500px;
-  margin-top: 30px;
-}
-
-.photos {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.photos img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 18px;
-  border: 5px solid white;
-  box-shadow: 0 8px 20px #b45d8b33;
-  transition: transform 0.4s;
-}
-
-.photos img:hover {
-  transform: rotate(-3deg) scale(1.04);
-}
-
-.gallery h2 {
-  margin-top: 20px;
-}
-
-.hearts {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 10;
-}
-
-.floating-heart {
-  position: absolute;
-  bottom: -40px;
-  font-size: 22px;
-  animation: floatHeart linear forwards;
-  opacity: 0.8;
-}
-
-@keyframes floatHeart {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-
-  20% {
-    opacity: 0.8;
-  }
-
-  100% {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- Welcome -->
-<section class="container" id="welcome">
-  <div class="heart">💗</div>
-  <h1>Hey Vaibhavi!</h1>
-  <p>Someone has a little surprise for you...</p>
-  <button onclick="startSurprise()">Open Your Surprise 🎁</button>
+<!-- 1 INTRO -->
+<section class="screen active" id="s1">
+ <div class="emoji">🎁</div>
+ <h1 class="glow">A Special Surprise!</h1>
+ <h2>For Someone Special ❤️</h2>
+ <p>A little surprise is waiting for you...</p>
+ <button onclick="startExperience()">Open Your Surprise 💝</button>
+ <p class="small">Turn your volume up 🔊</p>
 </section>
 
-<!-- Countdown -->
-<section class="container hidden" id="countdownScreen">
-  <h1>Get Ready! ✨</h1>
-  <div id="countdown">3</div>
-  <p>Something special is waiting...</p>
+<!-- 2 PASSWORD -->
+<section class="screen" id="s2">
+ <div class="emoji">🔐</div>
+ <h1>Secret Surprise</h1>
+ <p>Enter the secret password to unlock your gift ❤️</p>
+ <input id="pass" type="password" placeholder="Enter password">
+ <button onclick="checkPass()">Unlock 💗</button>
+ <p id="error"></p>
 </section>
 
-<!-- Birthday Cake -->
-<section class="container hidden" id="birthday">
-  <h1>Happy Birthday Vaibhavi! 🎂</h1>
-  <p>Make a wish and blow the candles!</p>
-
-  <div class="cake" id="cake">
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-
-    <div class="cake-top"></div>
-    <div class="cake-body"></div>
-  </div>
-
-  <button id="blowButton" onclick="blowCandles()">
-    Blow the Candles 🕯️
-  </button>
-
-  <button id="cutButton" class="hidden" onclick="cutCake()">
-    Cut the Cake 🍰
-  </button>
-
-  <div class="message hidden" id="specialMessage">
-    <h2>For You, Vaibhavi 💌</h2>
-    <p>
-      Some people make ordinary moments feel special.
-      You're one of them.
-    </p>
-    <p>
-      Keep smiling, keep shining and always be happy. 💖
-    </p>
-    <p>Happy Birthday once again! 🎉</p>
-  </div>
- 
-<div class="gallery hidden" id="gallery">
-  <h2>Our Beautiful Memories 📸</h2>
-  <p>A few special moments...</p>
-
-  <div class="photos">
-    <img src="photo1.jpg" alt="Memory 1">
-    <img src="photo2.jpg" alt="Memory 2">
-    <img src="photo3.jpg" alt="Memory 3">
-    <img src="photo4.jpg" alt="Memory 4">
-    <img src="photo5.jpg" alt="Memory 5">
-    <img src="photo6.jpg" alt="Memory 6">
-    <img src="photo7.jpg" alt="Memory 7">
-    <img src="photo8.jpg" alt="Memory 8">
-
-    
-  </div>
-
-  <footer>Made with 💗 just for Vaibhavi</footer>
+<!-- 3 BIRTHDAY -->
+<section class="screen" id="s3">
+ <div class="emoji">🎉🎂🎉</div>
+ <h1 class="glow">Happy Birthday</h1>
+ <h1>Vaibhavi ❤️</h1>
+ <p>Today is all about you!</p>
+ <p>May your life always be filled with happiness, love and beautiful memories. ✨</p>
+ <button onclick="show('s4')">Let's Celebrate 🎊</button>
 </section>
 
+<!-- 4 CAKE -->
+<section class="screen" id="s4">
+ <h1>Birthday Cake Time! 🎂</h1>
+ <div class="emoji" id="cake">🎂</div>
+ <p id="cakeText">Make a wish and cut your cake!</p>
+ <button onclick="cutCake()">Cut The Cake 🔪</button>
+ <button onclick="show('s5')">Next ❤️</button>
+</section>
+
+<!-- 5 WISH -->
+<section class="screen" id="s5">
+ <div class="emoji">✨💖✨</div>
+ <h1>Make A Wish!</h1>
+ <p>Close your eyes, make your sweetest wish and smile. Because you deserve all the happiness in the world! 🌸</p>
+ <button onclick="show('s6')">Next Surprise 🎈</button>
+</section>
+
+<!-- 6 BALLOONS -->
+<section class="screen" id="s6">
+ <h1>Pop The Balloons 🎈</h1>
+ <p>Tap each balloon to reveal a memory!</p>
+ <div style="display:flex;flex-wrap:wrap;justify-content:center">
+  <button class="balloon" onclick="openPhoto(1,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(2,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(3,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(4,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(5,this)">🎈</button>
+  <button class="balloon" onclick="openPhoto(6,this)">🎈</button>
+ </div>
+ <button onclick="show('s7')">Continue 💕</button>
+</section>
+
+<!-- 7 STARS -->
+<section class="screen" id="s7">
+ <h1>Make The Stars Shine ⭐</h1>
+ <p>Tap all five stars to unlock special messages!</p>
+ <div id="stars">
+  <button class="star" onclick="starClick(this,1)">⭐</button>
+  <button class="star" onclick="starClick(this,2)">⭐</button>
+  <button class="star" onclick="starClick(this,3)">⭐</button>
+  <button class="star" onclick="starClick(this,4)">⭐</button>
+  <button class="star" onclick="starClick(this,5)">⭐</button>
+ </div>
+ <p id="starMsg">0 / 5 Stars unlocked</p>
+ <button onclick="show('s8')">Next 🎶</button>
+</section>
+
+<!-- 8 SONG -->
+<section class="screen" id="s8">
+ <div class="emoji">🎵🎂🎵</div>
+ <h1>Birthday Song!</h1>
+ <h2 class="glow">Happy Birthday Vaibhavi ❤️</h2>
+ <p>Happy Birthday to you...</p>
+ <p>Happy Birthday to you...</p>
+ <p>Happy Birthday dear Vaibhavi...</p>
+ <p>Happy Birthday to you! 🎉</p>
+ <button onclick="playBirthdaySong()">▶ Play Birthday Song</button>
+ <button onclick="show('s9')">Next Surprise 💝</button>
+ <p class="small">The birthday melody will play when you tap Play.</p>
+</section>
+
+<!-- 9 GAME -->
+<section class="screen" id="s9">
+ <h1>Catch The Hearts! 💗</h1>
+ <p>Tap 10 hearts to win your surprise!</p>
+ <p id="score">0 / 10</p>
+ <div id="gameArea">
+  <button class="heart" id="heart" onclick="catchHeart()">💗</button>
+ </div>
+ <button onclick="show('s10')">Skip Game ➜</button>
+</section>
+
+<!-- 10 LETTER -->
+<section class="screen" id="s10">
+ <div class="emoji">💌</div>
+ <h1>A Little Letter For You</h1>
+ <div class="letter">
+  Dear Vaibhavi ❤️<br><br>
+  You are truly special. May every day bring you reasons to smile,
+  dreams that come true, and people who make you feel loved.<br><br>
+  Keep smiling, keep shining and always be the beautiful person you are.
+  You deserve the very best! 🌷<br><br>
+  With lots of love ❤️
+ </div>
+ <button onclick="show('s11')">Open Final Surprise 🎁</button>
+</section>
+
+<!-- 11 FINAL -->
+<section class="screen" id="s11">
+ <div class="emoji">🎆🎉🎆</div>
+ <h1 class="glow">Once Again...</h1>
+ <h1>Happy Birthday</h1>
+ <h1>Vaibhavi ❤️</h1>
+ <p>Keep smiling and shining forever! ✨</p>
+ <div class="emoji">🎂💖🌹</div>
+ <button onclick="show('s1')">Replay Surprise 🔁</button>
+</section>
+
+<!-- PHOTO POPUP -->
+<div id="photoBox">
+ <div class="popup-card">
+  <h2 id="photoTitle">A Beautiful Memory ❤️</h2>
+  <img id="photoImg" src="" alt="Memory photo">
+  <p id="photoError"></p>
+  <button onclick="closePhoto()">Close 💗</button>
+ </div>
+</div>
+
 <script>
-function startSurprise() {
-  document.getElementById("welcome").classList.add("hidden");
+let audioContext;
+let musicTimer;
+let musicPlaying=false;
+let starsFound=new Set();
+let score=0;
+let heartTimer;
 
-  const screen = document.getElementById("countdownScreen");
-  screen.classList.remove("hidden");
-
-  let number = 3;
-  const display = document.getElementById("countdown");
-
-  display.textContent = number;
-
-  const timer = setInterval(() => {
-    number--;
-
-    if (number > 0) {
-      display.textContent = number;
-    } else {
-      clearInterval(timer);
-      display.textContent = "🎉";
-
-      setTimeout(() => {
-        screen.classList.add("hidden");
-        document.getElementById("birthday")
-          .classList.remove("hidden");
-      }, 800);
-    }
-  }, 1000);
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='s9') startGame();
+ else stopGame();
 }
 
-function blowCandles() {
-  document.querySelectorAll(".flame").forEach(flame => {
-    flame.style.display = "none";
-  });
-
-  document.getElementById("blowButton")
-    .classList.add("hidden");
-
-  document.getElementById("cutButton")
-    .classList.remove("hidden");
+function startExperience(){
+ startBackgroundSong();
+ show('s2');
 }
 
-function cutCake() {
-  document.getElementById("cake")
-    .classList.add("cut");
+function checkPass(){
+ let p=document.getElementById('pass').value;
+ if(p.toLowerCase()==='pappi'){
+  document.getElementById('error').innerText='';
+  show('s3');
+ }else{
+  document.getElementById('error').innerText='Wrong password! Try again ❤️';
+ }
+}
 
-  document.getElementById("cutButton")
-    .classList.add("hidden");
+function cutCake(){
+ document.getElementById('cake').innerText='🎂🔪🎉';
+ document.getElementById('cakeText').innerText='Yay! Cake cut! Happy Birthday Vaibhavi! ❤️';
+ confetti();
+}
 
-  document.getElementById("specialMessage")
-    .classList.remove("hidden");
-  
-document.getElementById("gallery")
-  .classList.remove("hidden");
+function openPhoto(n,btn){
+ document.getElementById('photoBox').style.display='flex';
+ document.getElementById('photoTitle').innerText='Memory '+n+' ❤️';
+ document.getElementById('photoImg').src='photos/photo'+n+'.jpg';
+ document.getElementById('photoError').innerText='';
+ document.getElementById('photoImg').onerror=function(){
+  document.getElementById('photoError').innerText='Add photo'+n+'.jpg inside the photos folder.';
+ };
+ btn.innerText='💥';
+}
 
+function closePhoto(){
+ document.getElementById('photoBox').style.display='none';
+}
+
+function starClick(btn,n){
+ if(starsFound.has(n))return;
+ starsFound.add(n);
+ btn.innerText='🌟';
+ let messages=[
+  'You are amazing! 💖',
+  'Keep smiling! 🌸',
+  'You deserve happiness! ✨',
+  'Never stop shining! 🌟',
+  'You are one of a kind! ❤️'
+ ];
+ document.getElementById('starMsg').innerText=
+  starsFound.size+' / 5 Stars unlocked — '+messages[n-1];
+}
+
+function getAudio(){
+ if(!audioContext){
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+ }
+ if(audioContext.state==='suspended')audioContext.resume();
+ return audioContext;
+}
+
+function playNote(freq,start,duration,volume=0.12){
+ let ctx=getAudio();
+ let osc=ctx.createOscillator();
+ let gain=ctx.createGain();
+ osc.type='sine';
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(0,start);
+ gain.gain.linearRampToValueAtTime(volume,start+0.03);
+ gain.gain.exponentialRampToValueAtTime(0.001,start+duration);
+ osc.connect(gain);
+ gain.connect(ctx.destination);
+ osc.start(start);
+ osc.stop(start+duration+0.03);
+}
+
+// Happy Birthday melody
+function playBirthdaySong(){
+ let ctx=getAudio();
+ let now=ctx.currentTime+0.15;
+ let notes=[
+  [392,.35],[392,.35],[440,.7],[392,.7],[523,.7],[494,1.1],
+  [392,.35],[392,.35],[440,.7],[392,.7],[587,.7],[523,1.1],
+  [392,.35],[392,.35],[784,.7],[659,.7],[523,.7],[494,.7],[440,1.1],
+  [698,.35],[698,.35],[659,.7],[523,.7],[587,.7],[523,1.2]
+ ];
+ let t=now;
+ notes.forEach(([freq,dur])=>{
+  playNote(freq,t,dur*.85,.15);
+  t+=dur*.55;
+ });
+ confetti();
+}
+
+function startBackgroundSong(){
+ // Browser requires a user tap before audio can play.
+ // A soft instrumental background starts after the opening tap.
+ if(musicPlaying)return;
+ let ctx=getAudio();
+ musicPlaying=true;
+ let melody=[392,440,523,440,392,330,392,523];
+ let i=0;
+ musicTimer=setInterval(()=>{
+  if(!musicPlaying)return;
+  let t=ctx.currentTime;
+  playNote(melody[i%melody.length],t,.28,.025);
+  i++;
+ },450);
+}
+
+function stopBackgroundSong(){
+ musicPlaying=false;
+ if(musicTimer)clearInterval(musicTimer);
+}
+
+function startGame(){
+ stopGame();
+ score=0;
+ document.getElementById('score').innerText='0 / 10';
+ moveHeart();
+ heartTimer=setInterval(moveHeart,1000);
+}
+
+function stopGame(){
+ if(heartTimer)clearInterval(heartTimer);
+}
+
+function moveHeart(){
+ let area=document.getElementById('gameArea');
+ let heart=document.getElementById('heart');
+ let maxX=area.clientWidth-48;
+ let maxY=area.clientHeight-48;
+ heart.style.left=Math.floor(Math.random()*maxX)+'px';
+ heart.style.top=Math.floor(Math.random()*maxY)+'px';
+}
+
+function catchHeart(){
+ score++;
+ document.getElementById('score').innerText=score+' / 10';
+ if(score>=10){
+  stopGame();
+  document.getElementById('score').innerText='You Win! 🎉❤️';
+  confetti();
+  setTimeout(()=>show('s10'),1200);
+ }else moveHeart();
+}
+
+function confetti(){
+ for(let i=0;i<24;i++){
+  let el=document.createElement('div');
+  el.innerText=['🎉','💖','✨','🎊'][Math.floor(Math.random()*4)];
+  el.style.position='fixed';
+  el.style.left=Math.random()*100+'vw';
+  el.style.top='-30px';
+  el.style.fontSize='25px';
+  el.style.zIndex='30';
+  el.style.pointerEvents='none';
+  document.body.appendChild(el);
+  let y=0;
+  let fall=setInterval(()=>{
+   y+=5;
+   el.style.top=y+'px';
+   if(y>innerHeight){
+    clearInterval(fall);
+    el.remove();
+   }
+  },25);
+ }
 }
 </script>
-
-<div class="hearts" id="hearts"></div>
-
-<script>
-function createHeart() {
-  const heart = document.createElement("span");
-
-  heart.innerHTML = "💗";
-  heart.className = "floating-heart";
-
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration =
-    (4 + Math.random() * 4) + "s";
-
-  document.getElementById("hearts").appendChild(heart);
-
-  setTimeout(() => heart.remove(), 8000);
-}
-
-setInterval(createHeart, 700);
-</script>
-
-<script>
-function toggleMusic() {
-  const music = document.getElementById("birthdayMusic");
-  const button = document.getElementById("musicButton");
-
-  if (music.paused) {
-    music.play();
-    button.textContent = "⏸ Pause Music";
-  } else {
-    music.pause();
-    button.textContent = "🎵 Play Birthday Music";
-  }
-}
-</script>
-
-<button onclick="toggleMusic()" id="musicButton">
-  🎵 Play Birthday Music
-</button>
-
-<audio id="birthdayMusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-</body>
-</html>
-
 </body>
 </html>
